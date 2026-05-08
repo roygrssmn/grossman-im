@@ -1,16 +1,46 @@
-# React + Vite
+# Grossman Family Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is the digital home of the Grossman family, based in Berlin. It is a clean, minimalist, and highly optimized Single Page Application (SPA).
 
-Currently, two official plugins are available:
+## Features & Technical Highlights
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Tech Stack:** React, Vite, and Tailwind CSS.
+- **Multilingual & RTL Support:** Supports English, German, Spanish, and Hebrew. The UI automatically adjusts text direction (LTR/RTL) based on the selected language. Translations are modularized in `src/translations.js`.
+- **Dark/Light Mode:** First-class support for theme toggling with smooth transitions.
+- **Privacy-First (GDPR Compliant):** 
+  - Purely static site with no cookies, tracking, or third-party analytics.
+  - Privacy policy (Datenschutz) explicitly covers Cloudflare Pages server log processing.
+  - Physical address removed from the *Impressum* to protect family privacy under § 5 TMG exceptions for purely personal websites.
+- **Security (Anti-Spam):** Contact emails are dynamically generated via JavaScript `onClick` events to thwart automated email-scraping bots.
+- **Accessibility (a11y):** Fully accessible UI elements, including ARIA attributes for dropdown menus and screen-reader support.
+- **UI/UX Refinements:** 
+  - Minimalist layout using a Flexbox column architecture to ensure footers stay perfectly flush with the bottom of the screen.
+  - High-end typography and refined, custom-weighted `lucide-react` icons.
+  - Custom matching serif "G." typography SVG favicon.
 
-## React Compiler
+## Installation & Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Ensure you have Node.js installed.
 
-## Expanding the ESLint configuration
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+2. **Run the local development server:**
+   ```bash
+   npm run dev
+   ```
+   *This will start a local server, usually at `http://localhost:5173`.*
+
+3. **Build for production:**
+   ```bash
+   npm run build
+   ```
+   *This bundles the app into the `dist` directory for deployment.*
+
+## Deployment
+
+The site is built to be deployed and hosted on **Cloudflare Pages**. 
+
+Pushing to the main branch of your linked GitHub/GitLab repository will automatically trigger a new build and deployment via Cloudflare.
