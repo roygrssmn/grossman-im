@@ -37,6 +37,10 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    document.querySelector('meta[name="theme-color"]').content = isDarkMode ? '#1e1e1e' : '#fbfbf9';
+  }, [isDarkMode]);
+
+  useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
     document.title = `${pageTitle} · Grossman Family`;
@@ -73,7 +77,7 @@ export default function App() {
 
   const homeLink = (
     <a href="/" onClick={event => navigate(event, '/')} className={`inline-flex min-h-11 items-center gap-2 mb-10 ${mutedTextClass} ${linkHoverClass}`}>
-      <ArrowLeft size={16} aria-hidden="true" className={isRTL ? 'rotate-180' : ''} /> {t.back}
+      <ArrowLeft size={16} aria-hidden="true" className={isRTL ? 'rotate-180' : ''} /> {t.home}
     </a>
   );
   const emailLink = <a href={`mailto:${contactEmail}`} dir="ltr" className="underline underline-offset-4">{contactEmail}</a>;
@@ -135,7 +139,7 @@ export default function App() {
       <footer className={`border-t py-8 px-6 ${borderClass}`}>
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
           <p className={mutedTextClass}>© {new Date().getFullYear()} {t.rights}</p>
-          <nav aria-label={t.impressumTitle} className="flex gap-6">
+          <nav className="flex gap-6">
             <a href="/impressum" onClick={event => navigate(event, '/impressum')} aria-current={activeView === 'impressum' ? 'page' : undefined} className={`min-h-11 inline-flex items-center ${mutedTextClass} ${linkHoverClass}`}>{t.impressumTitle}</a>
             <a href="/datenschutz" onClick={event => navigate(event, '/datenschutz')} aria-current={activeView === 'datenschutz' ? 'page' : undefined} className={`min-h-11 inline-flex items-center ${mutedTextClass} ${linkHoverClass}`}>{t.privacyTitle}</a>
           </nav>
